@@ -1,5 +1,5 @@
 // Build: npm i react@18.3.1 react-dom@18.3.1 leaflet@1.9.4 esbuild && node build.mjs
-import { readFileSync as r, writeFileSync, mkdirSync } from 'fs';
+import { readFileSync as r, writeFileSync, mkdirSync, copyFileSync } from 'fs';
 import { transformSync } from 'esbuild';
 const js = transformSync(['logic.js', 'maps.js', 'app.jsx', 'map.jsx', 'main.jsx'].map(f => r('src/' + f, 'utf8')).join('\n'), { loader: 'jsx', target: 'es2020' }).code;
 const safe = s => s.replace(/<\/script/gi, '<\\/script');
@@ -20,3 +20,4 @@ ${r('src/style.css', 'utf8')}</style></head><body><div id="root"></div>
 ${safe(js)}}
 </script></body></html>
 `);
+copyFileSync('src/sw.js', 'dist/sw.js');
