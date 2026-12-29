@@ -2218,5 +2218,7 @@ function GarnantCard({ onLoad }) {
   return /* @__PURE__ */ React.createElement("div", { className: "preset" }, /* @__PURE__ */ React.createElement("label", { className: "field", htmlFor: "garnant-tee" }, /* @__PURE__ */ React.createElement("span", null, "Garnant Golf Club"), /* @__PURE__ */ React.createElement("select", { id: "garnant-tee", value: k, onChange: (e) => setK(+e.target.value) }, GARNANT.sets.map(([t, w, r, s], i) => /* @__PURE__ */ React.createElement("option", { key: i, value: i }, t, ", ", w, "'s rating ", r, " / ", s))), /* @__PURE__ */ React.createElement("small", null, "Card copied from GolfPass. Check it against the club's own card.")), /* @__PURE__ */ React.createElement("button", { type: "button", className: "primary", onClick: () => onLoad(garnantCourse(k)) }, "Load Garnant"));
 }
 ReactDOM.createRoot(document.getElementById("root")).render(/* @__PURE__ */ React.createElement(App, null));
+if (!framed) navigator.serviceWorker?.register("sw.js").catch(() => {
+});
 }
 </script></body></html>
